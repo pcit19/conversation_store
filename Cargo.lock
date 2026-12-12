@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "aion_agent_conversation_store"
+name = "conversation_store"
 version = "0.1.0"
 dependencies = [
  "axum",

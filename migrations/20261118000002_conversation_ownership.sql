@@ -4,4 +4,4 @@ CREATE OR REPLACE FUNCTION ass_conversation_owner(conv UUID)
     LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, public
     AS $$ SELECT workspace_id, user_id FROM conversations WHERE id = conv LIMIT 1 $$;
 
-GRANT EXECUTE ON FUNCTION ass_conversation_owner(UUID) TO aion_session_store_app;
+GRANT EXECUTE ON FUNCTION ass_conversation_owner(UUID) TO conversation_store_app;

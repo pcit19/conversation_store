@@ -1,10 +1,10 @@
--- aion_session_store: conversations and turns with workspace isolation (RLS)
+-- conversation_store: conversations and turns with workspace isolation (RLS)
 -- and dynamic configuration settings.
 
 DO $$
 BEGIN
-    IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'aion_session_store_app') THEN
-        CREATE ROLE aion_session_store_app;
+    IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'conversation_store_app') THEN
+        CREATE ROLE conversation_store_app;
     END IF;
 END
 $$;
@@ -67,7 +67,7 @@ CREATE POLICY turns_own ON turns FOR ALL
     USING (workspace_id = ass_caller_workspace())
     WITH CHECK (workspace_id = ass_caller_workspace());
 
-GRANT USAGE ON SCHEMA public TO aion_session_store_app;
-GRANT SELECT, UPDATE ON settings TO aion_session_store_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON conversations, turns TO aion_session_store_app;
-GRANT USAGE, SELECT ON SEQUENCE turns_id_seq TO aion_session_store_app;
+GRANT USAGE ON SCHEMA public TO conversation_store_app;
+GRANT SELECT, UPDATE ON settings TO conversation_store_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON conversations, turns TO conversation_store_app;
+GRANT USAGE, SELECT ON SEQUENCE turns_id_seq TO conversation_store_app;

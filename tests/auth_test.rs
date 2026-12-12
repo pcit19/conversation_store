@@ -1,4 +1,4 @@
-use aion_agent_conversation_store::auth::{check_conversation_access, Caller, TokenVerifier};
+use conversation_store::auth::{check_conversation_access, Caller, TokenVerifier};
 use axum::http::StatusCode;
 use base64::Engine;
 use uuid::Uuid;
@@ -131,7 +131,7 @@ async fn test_operator_claims_detection() {
 
 #[test]
 fn test_conversation_ownership_cross_workspace_and_cross_user_rejected() {
-    use aion_agent_conversation_store::auth::validate_conversation_owner;
+    use conversation_store::auth::validate_conversation_owner;
 
     let ws1 = Uuid::new_v4();
     let ws2 = Uuid::new_v4();
