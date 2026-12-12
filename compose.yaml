@@ -17,6 +17,10 @@ services:
       AGENT_CONTROL_JWKS_URL: "http://agent_control_steven:8940/.well-known/jwks.json"
     networks:
       - main_network
+    # Loopback publish for host-side observability (Dell convention); consumers still
+    # reach this over main_network DNS at http://conversation_store:8950.
+    ports:
+      - "127.0.0.1:8950:8950"
     mem_limit: 256m
     memswap_limit: 256m
     read_only: true
